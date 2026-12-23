@@ -436,12 +436,13 @@ a {
 /* ── Hero ──────────────────────────────────────────────── */
 
 .hero {
+  position: relative;
   display: grid;
-  /* mobile: text row, then the image fills the rest of the screen */
-  grid-template-rows: auto minmax(calc(var(--space-8) * 2), 1fr);
+  /* mobile: content hugs the top; the image shows below the plate */
+  align-content: start;
   gap: var(--space-6);
   padding-block: var(--space-8);
-  /* full-bleed section; padding keeps text on the .container grid */
+  /* full-bleed section; padding keeps content on the .container grid */
   max-width: none;
   /* Full-screen: fill the viewport below the sticky header.
      vh fallback, then dvh tracks mobile browser chrome. */
@@ -449,11 +450,24 @@ a {
   min-height: calc(100dvh - var(--header-height));
 }
 
+/* Frosted plate: text over the full-bleed photo must stay ≥4.5:1
+   over ANY image pixel. Plate at 85% color.surface.muted gives
+   8.4:1 for color.text.secondary over worst-case black (AC-G2).
+   Solid fallback first for browsers without color-mix(). */
 .hero__content {
+  position: relative;
+  z-index: 2;
+  justify-self: start;
+  width: fit-content;
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
   align-items: flex-start;
+  padding: var(--space-5);
+  background-color: var(--color-surface-muted);
+  background: color-mix(in srgb, var(--color-surface-muted) 85%, transparent);
+  border: var(--border-width-hairline) solid var(--color-border-default);
+  border-radius: var(--radius-md);
 }
 
 .hero__actions {
@@ -464,47 +478,30 @@ a {
   margin-block-start: var(--space-2);
 }
 
+/* full-screen image: absolute, covers the whole hero */
 .hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   margin: 0;
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
   overflow: hidden;
-  border-radius: var(--radius-md);
   background: var(--color-surface-raised);
 }
 
 .hero__media img {
-  flex: 1;
-  min-height: 0;
   inline-size: 100%;
+  block-size: 100%;
   object-fit: cover;
 }
 
 @media (min-width: 768px) {
   .hero {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto;
-    align-content: stretch;
-    gap: var(--space-8);
-    /* image spans the full hero height, edge to edge */
-    padding-block: 0;
-    /* text stays aligned to the .container gutter;
-       the image bleeds to the right viewport edge */
+    /* plate centers vertically; text aligns to the .container gutter */
+    align-content: center;
     padding-inline-start: max(
       var(--space-4),
       calc((100% - var(--breakpoint-lg)) / 2 + var(--space-4))
     );
-    padding-inline-end: 0;
-  }
-
-  .hero__content {
-    align-self: center;
-  }
-
-  .hero__media {
-    border-start-end-radius: 0;
-    border-end-end-radius: 0;
   }
 }
 
