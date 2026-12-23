@@ -7,6 +7,27 @@
 (function () {
   "use strict";
 
+  /* ── Full-screen hero: exact header offset ──────────────
+     --header-height feeds calc(100dvh - var(--header-height))
+     in .hero. Measure the real header so the hero ends exactly
+     at the fold (fonts, zoom, and viewport changes re-sync).   */
+
+  var siteHeader = document.querySelector(".site-header");
+
+  var syncHeaderHeight = function () {
+    if (!siteHeader) return;
+    document.documentElement.style.setProperty(
+      "--header-height",
+      siteHeader.offsetHeight + "px"
+    );
+  };
+
+  syncHeaderHeight();
+  window.addEventListener("resize", syncHeaderHeight);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(syncHeaderHeight);
+  }
+
   /* ── Mobile navigation disclosure ────────────────────────
      AC-N2: aria-expanded + aria-controls, Escape closes and
      restores focus to the trigger, natural Tab order (panel

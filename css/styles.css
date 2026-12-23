@@ -13,6 +13,16 @@
   --z-header: 10;
   --z-skip: 20;
   --measure: 65ch;         /* reading measure for article prose */
+  /* Sticky header height, derived from tokens:
+     header padding (space.2 ×2) + button line box
+     (font.size.lg ×1.6 + padding space.2 ×2) + bottom
+     border (hairline) ≈ 71.4px.
+     main.js re-syncs it from the live header at runtime. */
+  --header-height: calc(
+    var(--space-2) * 4 +
+    var(--font-size-lg) * var(--font-line-height-unitless) +
+    var(--border-width-hairline)
+  );
 }
 
 /* ── Base ──────────────────────────────────────────────── */
@@ -427,8 +437,16 @@ a {
 
 .hero {
   display: grid;
+  /* mobile: text row, then the image fills the rest of the screen */
+  grid-template-rows: auto minmax(calc(var(--space-8) * 2), 1fr);
   gap: var(--space-6);
   padding-block: var(--space-8);
+  /* full-bleed section; padding keeps text on the .container grid */
+  max-width: none;
+  /* Full-screen: fill the viewport below the sticky header.
+     vh fallback, then dvh tracks mobile browser chrome. */
+  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100dvh - var(--header-height));
 }
 
 .hero__content {
@@ -448,23 +466,53 @@ a {
 
 .hero__media {
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
   overflow: hidden;
   border-radius: var(--radius-md);
   background: var(--color-surface-raised);
 }
 
 .hero__media img {
+  flex: 1;
+  min-height: 0;
   inline-size: 100%;
-  aspect-ratio: 4 / 3;
   object-fit: cover;
 }
 
 @media (min-width: 768px) {
   .hero {
     grid-template-columns: 1fr 1fr;
-    align-items: center;
+    grid-template-rows: auto;
+    align-content: stretch;
     gap: var(--space-8);
-    padding-block: calc(var(--space-8) * 2);
+    /* image spans the full hero height, edge to edge */
+    padding-block: 0;
+    /* text stays aligned to the .container gutter;
+       the image bleeds to the right viewport edge */
+    padding-inline-start: max(
+      var(--space-4),
+      calc((100% - var(--breakpoint-lg)) / 2 + var(--space-4))
+    );
+    padding-inline-end: 0;
+  }
+
+  .hero__content {
+    align-self: center;
+  }
+
+  .hero__media {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+}
+
+/* Landscape phones / short viewports: hero releases the exact
+   fold height so content can never clip (AC-G7 reflow). */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero {
+    min-height: 0;
   }
 }
 
