@@ -1,0 +1,142 @@
+/**
+ * ELEVN — Moda minimalista · Design tokens
+ * -------------------------------------------------------
+ * Machine-readable companion to DESIGN_SYSTEM.md (§2).
+ * Component styles must consume these custom properties and
+ * must never embed raw hex values, raw px spacing, or raw
+ * font sizes.
+ *
+ * Font loading (site-wide, once):
+ *   <link rel="preconnect" href="https://fonts.googleapis.com">
+ *   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+ */
+
+:root {
+  /* ── Typography ─────────────────────────────────────── */
+  --font-family-primary: "DM Sans", system-ui, sans-serif;
+  --font-family-stack: var(--font-family-primary);
+
+  --font-size-base: 16px;
+  --font-weight-base: 400;
+  --font-line-height-base: 25.6px;
+  /* Unitless line height: every text style must resolve to 1.6 × its size. */
+  --font-line-height-unitless: 1.6;
+
+  --font-size-xs: 12px;
+  --font-size-sm: 12.5px; /* fractional size — use as-is, never round */
+  --font-size-md: 13px;
+  --font-size-lg: 14px;
+  --font-size-xl: 15px;
+  --font-size-2xl: 16px;
+  --font-size-3xl: 17px;
+  --font-size-4xl: 18px;
+
+  /* Only two weights are permitted across the system. */
+  --font-weight-regular: 400; /* == font.weight.base */
+  --font-weight-bold: 700;    /* emphasis — headings, <strong>, aria-current */
+
+  /* ── Color (core palette) ───────────────────────────── */
+  --color-text-primary: #111111;
+  --color-text-secondary: #3a3735;
+  --color-text-inverse: #6e6a67;
+
+  --color-surface-muted: #ffffff;
+  --color-surface-base: #000000;
+  --color-surface-raised: #d8d5d2;
+  --color-surface-strong: #f0ebeb;
+
+  /* ── Color (semantic aliases — system level) ────────── */
+  /* Only approved foreground on --color-surface-base (21:1). */
+  --color-text-on-base: var(--color-surface-muted);
+  /* Decorative boundaries only — 1.46:1, never informational. */
+  --color-border-default: var(--color-surface-raised);
+  /* Informational boundaries (inputs, selected) — ≥3:1 on every surface. */
+  --color-border-emphasis: var(--color-text-inverse);
+  /* Hover / active boundaries — ≥8:1 on light surfaces. */
+  --color-border-strong: var(--color-text-primary);
+
+  /* ── Spacing ────────────────────────────────────────── */
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 14px;
+  --space-4: 16px;
+  --space-5: 18px;
+  --space-6: 20px;
+  --space-7: 22px;
+  --space-8: 26px;
+
+  /* ── Radius ─────────────────────────────────────────── */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 50px;
+
+  /* ── Geometry (derived; no other widths permitted) ──── */
+  --border-width-hairline: 1px;
+  --border-width-emphasis: 2px; /* == focus ring width */
+
+  /* ── Motion ─────────────────────────────────────────── */
+  --motion-duration-instant: 200ms;
+  --motion-duration-fast: 250ms;
+  --motion-duration-normal: 350ms;
+  --motion-duration-slow: 450ms;
+  --motion-duration-slower: 550ms;
+  --motion-duration-step6: 900ms;
+  /* Single sanctioned easing for state transitions. */
+  --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  /* Linear is permitted only for indeterminate progress. */
+  --motion-ease-linear: linear;
+
+  /* ── Focus ring (system contract; overrides prohibited) ── */
+  --focus-ring-width: 2px;   /* value aligned with radius.xs */
+  --focus-ring-offset: 2px;  /* value aligned with radius.xs */
+  --focus-ring-color: var(--color-surface-base);
+
+  /* ── Layout breakpoints (responsive tokens) ─────────── */
+  --breakpoint-sm: 480px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+}
+
+/**
+ * Inverted surfaces (color.surface.base, e.g. footer / dark bands).
+ * Any subtree rendered on black MUST carry data-surface="base" so that
+ * the focus token inverts as a system — local overrides of focus color
+ * or text color are prohibited.
+ */
+[data-surface="base"] {
+  --focus-ring-color: var(--color-surface-muted);
+}
+
+/* ── Focus-visible contract (every interactive element) ── */
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Pointer users must not receive persistent rings. */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ── Reduced motion (WCAG 2.2 · prefers-reduced-motion) ─ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-instant: 0ms;
+    --motion-duration-fast: 0ms;
+    --motion-duration-normal: 0ms;
+    --motion-duration-slow: 0ms;
+    --motion-duration-slower: 0ms;
+    --motion-duration-step6: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
