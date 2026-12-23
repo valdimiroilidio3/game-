@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sobre — ELEVN</title>
+  <meta name="description" content="ELEVN é uma publicação independente sobre moda minimalista: quem somos, o que publicamos e como escolhemos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html" aria-label="ELEVN — página inicial">ELEVN</a>
+
+      <button
+        class="nav-toggle btn btn--ghost"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav"
+      >
+        <span class="nav-toggle__label">Menu</span>
+        <span aria-hidden="true">☰</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Principal">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Início</a></li>
+          <li><a class="site-nav__link" href="artigos.html">Artigos</a></li>
+          <li><a class="site-nav__link" href="sobre.html" aria-current="page">Sobre</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn--primary site-header__cta" href="index.html#newsletter">Subscrever</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="page-header">
+        <p class="eyebrow">A publicação</p>
+        <h1>Sobre a ELEVN</h1>
+        <p class="lead">
+          Publicamos sobre pouco — e com intenção. A ELEVN existe para quem
+          quer um armário menor, melhor e mais honesto.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <img
+          src="images/sobre.jpg"
+          alt="Canto de atelier com arame de madeira e três peças em preto, cinza e creme"
+          width="1200"
+          height="900"
+        >
+        <div class="prose">
+          <h2>O que publicamos</h2>
+          <p>
+            Ensaios longos sobre peça essencial, fibra durável e hábito de
+            compra. Sem listas de tendências, sem promoções, sem contagem
+            regressiva para nada. Um artigo por semana — quando há algo a dizer.
+          </p>
+          <h2>Como escolhemos</h2>
+          <ul class="list--bulleted">
+            <li><strong>Preço por uso</strong> — divulgamos o custo real por ano de uso, não a etiqueta.</li>
+            <li><strong>Prova de touque</strong> — só sugerimos o que lavamos cinquenta vezes sem arrependimento.</li>
+            <li><strong>Independência</strong> — nenhum artigo é patrocinado; quando há parceria, dizemos na primeira linha.</li>
+          </ul>
+          <h2>Quem escreve</h2>
+          <p>
+            Uma redação pequena, entre Coimbra e Lisboa, com contributos de
+            tecelagens, lavanderias e pessoas que usam as mesmas peças há
+            décadas. A ELEVN — Moda minimalista começou como caderno de notas
+            em 2024 e continua com a mesma pergunta: <em>menos peças, mais intenção?</em>
+          </p>
+        </div>
+      </div>
+
+      <section class="section" aria-labelledby="start-title">
+        <div class="section__header">
+          <h2 id="start-title">Começa por aqui</h2>
+          <a class="link link--standalone" href="artigos.html">Ver todos os artigos</a>
+        </div>
+
+        <ul class="list--rows">
+        <li>
+          <a href="artigo.html">
+            <span>O essencial de um guarda-roupa de cápsula</span>
+            <span class="row-meta">6 min de leitura</span>
+          </a>
+        </li>
+        <li>
+          <a href="artigo.html">
+            <span>Linho, lã e algodão: um guia sem mistério</span>
+            <span class="row-meta">8 min de leitura</span>
+          </a>
+        </li>
+        <li>
+          <a href="artigo.html">
+            <span>Comprar menos: um método de três perguntas</span>
+            <span class="row-meta">5 min de leitura</span>
+          </a>
+        </li>
+      </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" data-surface="base">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a class="logo" href="index.html">ELEVN</a>
+          <p class="site-footer__tagline">
+            Publicação independente sobre moda minimalista e guarda-roupas com intenção.
+          </p>
+        </div>
+        <nav aria-label="Rodapé">
+          <p class="site-footer__title">Navegar</p>
+          <ul class="site-footer__list">
+            <li><a href="index.html">Início</a></li>
+            <li><a href="artigos.html">Artigos</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+          </ul>
+        </nav>
+        <div>
+          <p class="site-footer__title">Temas</p>
+          <ul class="site-footer__list">
+            <li><a class="link--nav" href="artigos.html">Essenciais</a></li>
+            <li><a class="link--nav" href="artigos.html">Tecidos</a></li>
+            <li><a class="link--nav" href="artigos.html">Estação</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>© 2026 ELEVN — Moda minimalista</span>
+        <span>Feito com intenção.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

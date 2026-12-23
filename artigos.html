@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artigos — ELEVN</title>
+  <meta name="description" content="Todos os artigos da ELEVN sobre moda minimalista: essenciais, tecidos e estação.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html" aria-label="ELEVN — página inicial">ELEVN</a>
+
+      <button
+        class="nav-toggle btn btn--ghost"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav"
+      >
+        <span class="nav-toggle__label">Menu</span>
+        <span aria-hidden="true">☰</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Principal">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Início</a></li>
+          <li><a class="site-nav__link" href="artigos.html" aria-current="page">Artigos</a></li>
+          <li><a class="site-nav__link" href="sobre.html">Sobre</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn--primary site-header__cta" href="index.html#newsletter">Subscrever</a>
+    </div>
+  </header>
+
+  <main id="main" data-listing>
+    <div class="container">
+      <div class="page-header">
+        <p class="eyebrow">Arquivo</p>
+        <h1>Artigos</h1>
+        <p class="lead">
+          Ensaios sobre peça essencial, tecido durável e estação — arquivados
+          do mais recente para o mais antigo.
+        </p>
+      </div>
+
+      <!-- Filters: aria-pressed chips, non-color cue = weight -->
+      <div class="chip-row" role="group" aria-label="Filtrar por categoria">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">Todos</button>
+        <button class="chip" type="button" data-filter="essenciais" aria-pressed="false">Essenciais</button>
+        <button class="chip" type="button" data-filter="tecidos" aria-pressed="false">Tecidos</button>
+        <button class="chip" type="button" data-filter="estacao" aria-pressed="false">Estação</button>
+      </div>
+
+      <!-- Polite live region announcing filter/load results -->
+      <p class="visually-hidden" role="status" data-live></p>
+
+      <ul class="card-grid" data-grid>
+        <li class="card" data-category="essenciais">
+          <div class="card__media">
+            <img src="images/artigo-capsule.jpg" alt="Roupas dobradas em tons de areia e preto sobre linho claro" width="800" height="450" loading="lazy">
+          </div>
+          <div class="card__body">
+            <p class="card__eyebrow">Essenciais</p>
+            <h2 class="card__title"><a href="artigo.html">O essencial de um guarda-roupa de cápsula</a></h2>
+            <p class="card__excerpt">Como construir um armário de vinte peças que aguenta o ano inteiro, sem repetir combinações nem perder estilo.</p>
+            <p class="card__meta">
+              <time datetime="2026-12-10">10 dez 2026</time>
+              <span aria-hidden="true">·</span>
+              <span>6 min de leitura</span>
+            </p>
+            <span class="card__action" aria-hidden="true">Ler artigo →</span>
+          </div>
+        </li>
+
+        <li class="card" data-category="tecidos">
+          <div class="card__media">
+            <img src="images/artigo-tecidos.jpg" alt="Amostras de linho, lã e algodão empilhadas sobre mesa clara" width="800" height="450" loading="lazy">
+          </div>
+          <div class="card__body">
+            <p class="card__eyebrow">Tecidos</p>
+            <h2 class="card__title"><a href="artigo.html">Linho, lã e algodão: um guia sem mistério</a></h2>
+            <p class="card__excerpt">O que cada fibra aguenta, como lavar sem estragar e por que o preço por uso conta mais que a etiqueta.</p>
+            <p class="card__meta">
+              <time datetime="2026-12-05">5 dez 2026</time>
+              <span aria-hidden="true">·</span>
+              <span>8 min de leitura</span>
+            </p>
+            <span class="card__action" aria-hidden="true">Ler artigo →</span>
+          </div>
+        </li>
+
+        <li class="card" data-category="estacao">
+          <div class="card__media">
+            <img src="images/artigo-camadas.jpg" alt="Malhas sobrepostas em preto e cinzento" width="800" height="450" loading="lazy">
+          </div>
+          <div class="card__body">
+            <p class="card__eyebrow">Estação</p>
+            <h2 class="card__title"><a href="artigo.html">Camadas: vestir pouco e abrigar-se bem</a></h2>
+            <p class="card__excerpt">A regra das três camadas aplicada ao frio urbano — com peças que já estavam no teu armário.</p>
+            <p class="card__meta">
+              <time datetime="2026-11-28">28 nov 2026</time>
+              <span aria-hidden="true">·</span>
+              <span>5 min de leitura</span>
+            </p>
+            <span class="card__action" aria-hidden="true">Ler artigo →</span>
+          </div>
+        </li>
+
+        <li class="card" data-category="essenciais">
+          <div class="card__media">
+            <img src="images/artigo-acessorios.jpg" alt="Colar prateado fino e cinto de couro sobre pedra clara" width="800" height="450" loading="lazy">
+          </div>
+          <div class="card__body">
+            <p class="card__eyebrow">Essenciais</p>
+            <h2 class="card__title"><a href="artigo.html">Acessórios que atravessam estações</a></h2>
+            <p class="card__excerpt">Três acessórios que resolvem um ano inteiro de combinações — e como escolher a qualidade certa.</p>
+            <p class="card__meta">
+              <time datetime="2026-11-20">20 nov 2026</time>
+              <span aria-hidden="true">·</span>
+              <span>4 min de leitura</span>
+            </p>
+            <span class="card__action" aria-hidden="true">Ler artigo →</span>
+          </div>
+        </li>
+
+        <li class="card" data-category="tecidos">
+          <div class="card__media">
+            <img src="images/artigo-preto.jpg" alt="Tecidos pretos sobrepostos com texturas diferentes" width="800" height="450" loading="lazy">
+          </div>
+          <div class="card__body">
+            <p class="card__eyebrow">Tecidos</p>
+            <h2 class="card__title"><a href="artigo.html">O preto que não desbota: escolher bem</a></h2>
+            <p class="card__excerpt">Como reconhecer um preto que aguenta lavagens — do peso do tecido à qualidade da tinta.</p>
+            <p class="card__meta">
+              <time datetime="2026-11-12">12 nov 2026</time>
+              <span aria-hidden="true">·</span>
+              <span>7 min de leitura</span>
+            </p>
+            <span class="card__action" aria-hidden="true">Ler artigo →</span>
+          </div>
+        </li>
+
+        <li class="card" data-category="essenciais">
+          <div class="card__media">
+            <img src="images/artigo-comprar-menos.jpg" alt="Cabrás com apenas cinco peças espaçadas contra parede branca" width="800" height="450" loading="lazy">
+          </div>
+          <div class="card__body">
+            <p class="card__eyebrow">Essenciais</p>
+            <h2 class="card__title"><a href="artigo.html">Comprar menos: um método de três perguntas</a></h2>
+            <p class="card__excerpt">Antes de cada compra, três perguntas que cortam o impulso e guardam o orçamento para o que importa.</p>
+            <p class="card__meta">
+              <time datetime="2026-11-03">3 nov 2026</time>
+              <span aria-hidden="true">·</span>
+              <span>5 min de leitura</span>
+            </p>
+            <span class="card__action" aria-hidden="true">Ler artigo →</span>
+          </div>
+        </li>
+
+        <li class="card" data-category="estacao">
+          <div class="card__media">
+            <img src="images/artigo-revisao.jpg" alt="Roupas dobradas separadas em duas pilhas sobre cama de linho" width="800" height="450" loading="lazy">
+          </div>
+          <div class="card__body">
+            <p class="card__eyebrow">Estação</p>
+            <h2 class="card__title"><a href="artigo.html">Guardar o que importa: revisão de estação</a></h2>
+            <p class="card__excerpt">Um ritual de duas horas que poupa espaço, evita compras a mais e mantém o armário honesto.</p>
+            <p class="card__meta">
+              <time datetime="2026-10-25">25 out 2026</time>
+              <span aria-hidden="true">·</span>
+              <span>6 min de leitura</span>
+            </p>
+            <span class="card__action" aria-hidden="true">Ler artigo →</span>
+          </div>
+        </li>
+
+        <li class="card" data-category="tecidos">
+          <div class="card__media">
+            <img src="images/artigo-branco.jpg" alt="Malha branca e creme dobrada sobre superfície de pedra clara" width="800" height="450" loading="lazy">
+          </div>
+          <div class="card__body">
+            <p class="card__eyebrow">Tecidos</p>
+            <h2 class="card__title"><a href="artigo.html">O branco que aguenta o inverno</a></h2>
+            <p class="card__excerpt">Por que o branco é cor de estação fria — e que fibras mantêm a luminosidade após cinquenta lavagens.</p>
+            <p class="card__meta">
+              <time datetime="2026-10-14">14 out 2026</time>
+              <span aria-hidden="true">·</span>
+              <span>6 min de leitura</span>
+            </p>
+            <span class="card__action" aria-hidden="true">Ler artigo →</span>
+          </div>
+        </li>
+
+        <li class="card" data-category="estacao">
+          <div class="card__media">
+            <img src="images/hero.jpg" alt="Pessoa com casaco de lã preto junto a uma parede clara" width="800" height="450" loading="lazy">
+          </div>
+          <div class="card__body">
+            <p class="card__eyebrow">Estação</p>
+            <h2 class="card__title"><a href="artigo.html">Comprar com calma: o método dos sete dias</a></h2>
+            <p class="card__excerpt">Uma semana de espera entre a vontade e a compra — o hábito que mais poupa dinheiro e armário.</p>
+            <p class="card__meta">
+              <time datetime="2026-10-02">2 out 2026</time>
+              <span aria-hidden="true">·</span>
+              <span>4 min de leitura</span>
+            </p>
+            <span class="card__action" aria-hidden="true">Ler artigo →</span>
+          </div>
+        </li>
+      </ul>
+
+      <!-- Empty state (shown when a filter has zero matches) -->
+      <div class="empty-state" data-empty hidden>
+        <h2>Sem artigos nesta categoria</h2>
+        <p>Ainda não publicámos nada por aqui. Escolhe outra categoria ou vê o arquivo completo.</p>
+        <button class="btn btn--primary" type="button" data-empty-reset>Ver todos os artigos</button>
+      </div>
+
+      <div class="load-more-row">
+        <button class="btn btn--secondary" type="button" data-load-more>
+          Carregar mais artigos (3)
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" data-surface="base">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a class="logo" href="index.html">ELEVN</a>
+          <p class="site-footer__tagline">
+            Publicação independente sobre moda minimalista e guarda-roupas com intenção.
+          </p>
+        </div>
+        <nav aria-label="Rodapé">
+          <p class="site-footer__title">Navegar</p>
+          <ul class="site-footer__list">
+            <li><a href="index.html">Início</a></li>
+            <li><a href="artigos.html">Artigos</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+          </ul>
+        </nav>
+        <div>
+          <p class="site-footer__title">Temas</p>
+          <ul class="site-footer__list">
+            <li><a class="link--nav" href="artigos.html">Essenciais</a></li>
+            <li><a class="link--nav" href="artigos.html">Tecidos</a></li>
+            <li><a class="link--nav" href="artigos.html">Estação</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>© 2026 ELEVN — Moda minimalista</span>
+        <span>Feito com intenção.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
